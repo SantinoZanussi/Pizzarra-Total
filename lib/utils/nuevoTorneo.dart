@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/torneos_model.dart';
-import '../utils/buscarTorneo.dart';
 
 void nuevoTorneo(List<Torneo> torneosFiltrados, BuildContext context, Function(VoidCallback) setState) {
 
