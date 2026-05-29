@@ -106,6 +106,80 @@ void nuevoTorneo(List<Torneo> torneosFiltrados, BuildContext context, Function(V
             TextButton(
               onPressed: () {
                 jugadores = controladorJugadoresTorneo.text.split(',').map((jugador) => jugador.trim()).toList();
+                bool hayNumeros = jugadores.any((jugador) => RegExp(r'\d').hasMatch(jugador));
+
+                if (controladorNombreTorneo.text.isEmpty || controladorPremioTorneo.text.isEmpty || controladorCantidadJugadoresTorneo.text.isEmpty || controladorJugadoresTorneo.text.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text('Todos los campos tienen que ser rellenados.', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 18),),
+                      backgroundColor: Colors.red,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+
+                  return;
+                }
+
+                if (int.tryParse(controladorPremioTorneo.text) == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text('El premio tiene que ser un número.', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 18),),
+                      backgroundColor: Colors.red,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+
+                  return;
+                }
+
+                if (int.parse(controladorPremioTorneo.text) < 0) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text('El premio no puede ser negativo.', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 18),),
+                      backgroundColor: Colors.red,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+
+                  return;
+                }
+
+                if (int.tryParse(controladorCantidadJugadoresTorneo.text) == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text('La cantidad de jugadores tiene que ser un número.', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 18),),
+                      backgroundColor: Colors.red,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+
+                  return;
+                }
+
+                if (jugadores.length != int.parse(controladorCantidadJugadoresTorneo.text)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text('La cantidad de jugadores tiene que ser la misma cantidad en su lista.', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 18),),
+                      backgroundColor: Colors.red,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+
+                  return;
+                }
+
+                if (hayNumeros) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Text('Los nombres de la lista no pueden contener números.', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 18),),
+                      backgroundColor: Colors.red,
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+
+                  return;
+                }
+
                 setState(() {                  
                   final nuevoTorneo = Torneo(
                     nombre: controladorNombreTorneo.text, 
