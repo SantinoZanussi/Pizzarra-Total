@@ -159,7 +159,7 @@ void nuevoTorneo(List<Torneo> torneosFiltrados, BuildContext context, Function(V
                 if (jugadores.length != int.parse(controladorCantidadJugadoresTorneo.text)) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: const Text('La cantidad de jugadores tiene que ser la misma cantidad en su lista.', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 18),),
+                      content: const Text('La cantidad de jugadores no pueden ser negativos y tienen que ser la misma cantidad que hay en su lista.', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 18),),
                       backgroundColor: Colors.red,
                       duration: Duration(seconds: 2),
                     ),
