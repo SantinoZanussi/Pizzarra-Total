@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "495984886483",
+    "project_id": "pizarra-total",
+    "storage_bucket": "pizarra-total.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:495984886483:android:6997a88c3e60ebd8a38a26",
+        "android_client_info": {
+          "package_name": "com.example.pizarratotal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfHc35BADf-rUf6U-eET0F105nq5FNOwk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
