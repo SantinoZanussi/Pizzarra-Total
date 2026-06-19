@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'models/torneos_model.dart';
 import './widgets/TarjetaTorneo.dart';
 import './utils/bottonEdits.dart';
 import './utils/buscarTorneo.dart';
 import './utils/nuevoTorneo.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  print("INICIALIZANDO FIREBASE");
+
+  final app = await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  print("APP: ${app.name}");
+
   runApp(const MyApp());
 }
 
@@ -99,8 +111,8 @@ class _ListaTorneosState extends State<ListaTorneos> {
                         width: 170,
                         height: 45,
                         child: ElevatedButton.icon(
-                          onPressed: (){
-                            nuevoTorneo(torneosFiltrados, context, setState);
+                          onPressed: () async {
+                            await nuevoTorneo(torneosFiltrados, context, setState);
                           }, 
                           icon: Icon(Icons.add, color: const Color(0xFFDAD7CD)),
                           style: ButtonStyle(backgroundColor: WidgetStatePropertyAll<Color>(const Color.fromARGB(230, 28, 63, 24)), iconSize: WidgetStatePropertyAll<double>(25.0)),
